@@ -1,2 +1,0 @@
-Git practice by Ali
-
