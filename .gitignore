@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js generated files
+.next/
+out/
+
+# Environment files
+.env*
+!.env.example
+
+# Deployment files
+.vercel/
+
+# Logs
+*.log
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+Thumbs.db
