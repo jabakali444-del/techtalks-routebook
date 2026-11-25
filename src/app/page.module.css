@@ -1,0 +1,345 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6f5;
+  color: #252525;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar {
+  display: flex;
+  flex: 0 0 220px;
+  flex-direction: column;
+  padding: 22px 16px;
+  background: #ffffff;
+  border-right: 1px solid #dddddd;
+}
+
+.brand {
+  color: #28613d;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navTitle {
+  margin: 22px 0 8px;
+  color: #666666;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nav {
+  display: grid;
+  gap: 3px;
+}
+
+.nav a {
+  padding: 10px;
+  border-radius: 4px;
+  color: #444444;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav .active {
+  background: #eeeeee;
+  color: #28613d;
+}
+
+.sidebarBottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #dddddd;
+  font-size: 12px;
+}
+
+.userMark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  background: #eeeeee;
+  color: #28613d;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: #ffffff;
+  border-bottom: 1px solid #dddddd;
+  color: #555555;
+  font-size: 13px;
+}
+
+.topbar strong,
+.userTop {
+  color: #252525;
+}
+
+.topbar b {
+  padding: 0 8px;
+  color: #888888;
+}
+
+.main {
+  width: min(100%, 850px);
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.pageTitle {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.cardHeading {
+  margin-bottom: 20px;
+}
+
+.cardHeading h1 {
+  font-size: 22px;
+}
+
+.cardHeading p {
+  margin-top: 5px;
+  color: #666666;
+  font-size: 13px;
+}
+
+.labels,
+.row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(130px, 0.8fr) 28px;
+  gap: 9px;
+}
+
+.labels {
+  margin-bottom: 8px;
+  color: #555555;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.row {
+  align-items: start;
+  margin-bottom: 11px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555555;
+  font-size: 12px;
+}
+
+.field select,
+.quantity {
+  width: 100%;
+  height: 37px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.field select {
+  padding: 0 8px;
+  color: #252525;
+  font-size: 13px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.quantity input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 13px;
+}
+
+.quantity span {
+  color: #666666;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fieldError {
+  display: block;
+  margin-top: 4px;
+  color: #a33c32;
+  font-size: 11px;
+}
+
+.remove {
+  align-self: end;
+  height: 37px;
+  border: 0;
+  background: transparent;
+  color: #555555;
+  cursor: pointer;
+}
+
+.remove:disabled {
+  opacity: 0.4;
+}
+
+.addButton {
+  border: 0;
+  background: transparent;
+  color: #28613d;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #dddddd;
+}
+
+.formFooter > span {
+  color: #666666;
+  font-size: 12px;
+}
+
+.saveButton {
+  min-height: 37px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #28613d;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.saveButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.success,
+.error {
+  margin-top: 12px;
+  padding: 9px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.success {
+  background: #e8f0e9;
+  color: #245d39;
+}
+
+.error {
+  background: #f9e9e7;
+  color: #a33c32;
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    flex-basis: 170px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .main {
+    padding: 24px 14px;
+  }
+
+  .labels {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid #dddddd;
+  }
+
+  .row .field {
+    grid-column: 1;
+  }
+
+  .row .remove {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .formFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .saveButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    display: block;
+    min-height: auto;
+    padding: 14px;
+    border-right: 0;
+    border-bottom: 1px solid #dddddd;
+  }
+
+  .navTitle {
+    margin-top: 12px;
+  }
+
+  .nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sidebarBottom {
+    display: none;
+  }
+
+  .topbar {
+    height: 46px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
