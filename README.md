@@ -10,6 +10,22 @@ Load van stock → Record a customer sale → Record full or partial payment →
 
 - [Discovery & Validation](docs/discovery-validation.md)
 - [Product Requirements Document](docs/PRD.md)
+- [Technical Design Document](docs/RouteBook_TDD.md)
+
+## Local database setup
+
+RouteBook uses PostgreSQL with Prisma. Install PostgreSQL locally, create an empty database named `routebook`, then copy `.env.example` to `.env` and set `DATABASE_URL` to your local connection string. `.env` is ignored by Git; do not commit database credentials.
+
+```bash
+npm install
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+```
+
+`db:migrate` applies the checked-in migrations to your development database. `db:seed` adds the fictional `TEST-01` product and creates its van-stock row at zero only when missing. It is safe to run again: existing product details and stock quantity are preserved.
+
+For later migrations, edit `prisma/schema.prisma` and run `npx prisma migrate dev --name describe_change`. Use `npm run db:deploy` to apply committed migrations in a deployment environment; configure `DATABASE_URL` there as a secret.
 
 ## Project status
 
