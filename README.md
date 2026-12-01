@@ -28,11 +28,21 @@ npm run db:seed
 
 For later migrations, edit `prisma/schema.prisma` and run `npx prisma migrate dev --name describe_change`. Use `npm run db:deploy` to apply committed migrations in a deployment environment; configure `DATABASE_URL` there as a secret.
 
+## Local representative sign-in
+
+Copy the representative sign-in values from `.env.example` into your local `.env` and replace the example email and password. Generate a session secret locally with:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+```
+
+Put the generated value in `ROUTEBOOK_SESSION_SECRET`. These values are local secrets; do not share or commit `.env`. The app uses a signed, HTTP-only, same-site session cookie for the single representative workflow. Change the local password and session secret before any hosted demo.
+
+The seed creates one fictional `Demo Shop` customer and the `TEST-01` product. It is repeatable and preserves any existing customer, product, or stock values.
+
 ## Project Status
 
-The project proposal was approved by TechTalks. The PRD is a draft for team review. User interviews have not been conducted, so local user needs and demand remain unvalidated.
-
-Full development must wait for the required documentation review and explicit authorization.
+The team lead confirmed that the team reviewed the PRD and TDD and that TechTalks explicitly authorized Sprint 3 development on 2026-12-01. User interviews have not been conducted, so local user needs and demand remain unvalidated.
 
 ## Getting Started
 
