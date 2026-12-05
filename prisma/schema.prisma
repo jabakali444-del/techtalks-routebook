@@ -15,6 +15,7 @@ model Product {
   active    Boolean       @default(true)
   stock     VanStock?
   loadItems VanLoadItem[]
+  sales     Sale[]
   createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
 
@@ -54,4 +55,36 @@ model VanLoadItem {
   @@unique([loadId, productId], map: "van_load_items_load_id_product_id_key")
   @@index([productId], map: "van_load_items_product_id_idx")
   @@map("van_load_items")
+}
+
+model Customer {
+  id          String   @id @default(uuid()) @db.Uuid
+  displayName String   @map("display_name") @db.VarChar(160)
+  active      Boolean  @default(true)
+  sales       Sale[]
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("customers")
+}
+
+model Sale {
+  id             String   @id @default(uuid()) @db.Uuid
+  requestId      String   @unique @map("request_id") @db.Uuid
+  fingerprint    String   @map("request_fingerprint") @db.VarChar(128)
+  customerId     String   @map("customer_id") @db.Uuid
+  productId      String   @map("product_id") @db.Uuid
+  actorId        String   @map("actor_id") @db.VarChar(128)
+  quantity       Int
+  unitPriceCents Int      @map("unit_price_cents")
+  version        Int      @default(1)
+  businessDate   DateTime @map("business_date") @db.Date
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([businessDate], map: "sales_business_date_idx")
+  @@index([customerId], map: "sales_customer_id_idx")
+  @@index([productId], map: "sales_product_id_idx")
+  @@map("sales")
 }

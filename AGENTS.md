@@ -1,17 +1,16 @@
 # RouteBook — Agent Instructions
 
 ## Current phase
-Discovery and documentation.
-Application implementation has not been authorized yet.
+Sprint 3 implementation is authorized. The team lead confirmed that the team reviewed the PRD and TDD and that TechTalks explicitly approved development on 2026-12-01.
 
 ## Rules
 - Read README.md and relevant project documents before working.
-- Work only on documentation during the current phase.
-- Do not create application code or install dependencies.
-- Do not run create-next-app until implementation is authorized.
+- Implement only the approved Sprint 3 Jira scope and follow the reviewed PRD/TDD contracts.
+- Do not expand product scope or install dependencies without a clear need.
 - Do not invent interviews, user feedback, or validation results.
 - Mark unvalidated assumptions as "Not yet validated".
 - Never commit passwords, API keys, or private environment files.
+- Keep local credentials in `.env`; never print or commit them.
 
 ## Approved MVP scope
 - Stock loading for one van.

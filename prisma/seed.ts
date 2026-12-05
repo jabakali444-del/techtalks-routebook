@@ -4,6 +4,15 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
+  await prisma.customer.upsert({
+    where: { id: "11111111-1111-4111-8111-111111111111" },
+    update: {},
+    create: {
+      id: "11111111-1111-4111-8111-111111111111",
+      displayName: "Demo Shop",
+    },
+  });
+
   const product = await prisma.product.upsert({
     where: { sku: "TEST-01" },
     // Keep any team edits to the existing reference record.

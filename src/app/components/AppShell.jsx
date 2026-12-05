@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import styles from "../page.module.css";
+import AuthControls from "./AuthControls";
 
 const pages = [
   { title: "Overview", href: "/overview" },
@@ -29,14 +31,16 @@ export default function AppShell({ children, activePage = "Load van" }) {
           ))}
         </nav>
         <div className={styles.sidebarBottom}>
-          <span className={styles.userMark}>U</span>
-          <strong>User</strong>
+          <span className={styles.userMark}>R</span>
+          <strong>RouteBook Representative</strong>
         </div>
       </aside>
       <section className={styles.content}>
         <header className={styles.topbar}>
           <span>RouteBook <b>/</b> <strong>{activePage}</strong></span>
-          <span className={styles.userTop}>User</span>
+          <Suspense fallback={<Link className={styles.userTop} href="/login">Sign in</Link>}>
+            <AuthControls />
+          </Suspense>
         </header>
         {children}
       </section>

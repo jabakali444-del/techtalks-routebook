@@ -266,6 +266,50 @@
   color: #a33c32;
 }
 
+.saleForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.saleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.formHint {
+  margin: 0;
+  color: #666666;
+  font-size: 12px;
+}
+
+.saleResult {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 4px;
+  background: #e8f0e9;
+  color: #245d39;
+  font-size: 13px;
+}
+
+.saleResult strong {
+  flex-basis: 100%;
+}
+
+.logoutButton {
+  padding: 7px 10px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+}
+
 @media (max-width: 680px) {
   .sidebar {
     flex-basis: 170px;
@@ -303,6 +347,10 @@
   .formFooter {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .saleGrid {
+    grid-template-columns: 1fr;
   }
 
   .saveButton {
