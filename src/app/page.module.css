@@ -301,6 +301,164 @@
   flex-basis: 100%;
 }
 
+.accountHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.accountHeading p {
+  margin-top: 6px;
+  color: #666666;
+  font-size: 13px;
+}
+
+.accountSelector {
+  display: grid;
+  min-width: 220px;
+  gap: 6px;
+}
+
+.accountSelector label,
+.paymentLabel {
+  color: #555555;
+  font-size: 12px;
+}
+
+.accountSelector select,
+.paymentControls input {
+  min-width: 0;
+  height: 37px;
+  padding: 0 9px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #252525;
+}
+
+.balanceSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.balanceSummary > div {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.balanceSummary span,
+.saleBalance span {
+  color: #666666;
+  font-size: 12px;
+}
+
+.balanceSummary strong {
+  font-size: 18px;
+}
+
+.balanceSummary .balanceDue {
+  background: #f5f8f5;
+  border-color: #b7caba;
+  color: #245d39;
+}
+
+.historyTitle {
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.accountSales {
+  display: grid;
+  gap: 12px;
+}
+
+.accountSale {
+  padding: 14px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.accountSaleHeader,
+.paymentHistory li,
+.saleBalance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.accountSaleHeader h3 {
+  font-size: 14px;
+}
+
+.accountSaleHeader p {
+  margin-top: 5px;
+  color: #666666;
+  font-size: 12px;
+}
+
+.paymentHistory {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeee;
+  list-style: none;
+}
+
+.paymentHistory li,
+.saleBalance {
+  font-size: 12px;
+}
+
+.paymentHistory li span {
+  color: #555555;
+}
+
+.noPayments {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 12px;
+}
+
+.paymentHistory li strong {
+  color: #245d39;
+}
+
+.saleBalance {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eeeeee;
+}
+
+.paymentForm {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.paymentControls {
+  display: flex;
+  gap: 8px;
+}
+
+.paymentControls input {
+  width: 140px;
+}
+
+.emptyState {
+  padding: 16px 0;
+  color: #666666;
+  font-size: 13px;
+}
+
 .logoutButton {
   padding: 7px 10px;
   border: 1px solid #dddddd;
@@ -353,7 +511,28 @@
     grid-template-columns: 1fr;
   }
 
+  .accountHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .accountSelector {
+    min-width: 0;
+  }
+
+  .balanceSummary {
+    grid-template-columns: 1fr;
+  }
+
   .saveButton {
+    width: 100%;
+  }
+
+  .paymentControls {
+    flex-direction: column;
+  }
+
+  .paymentControls input {
     width: 100%;
   }
 }
