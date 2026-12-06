@@ -1,19 +1,33 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import styles from "./page.module.css";
 import AppShell from "./components/AppShell";
 import VanLoadForm from "./components/VanLoadForm";
+import { requireCurrentActor } from "@/lib/auth/session";
+import { prisma } from "@/lib/prisma";
 
-const products = [
-  { id: "water", name: "Natural Water", size: "500 ml", unit: "bottles" },
-  { id: "juice", name: "Orange Juice", size: "1 L", unit: "cartons" },
-  { id: "milk", name: "Full Cream Milk", size: "1 L", unit: "cartons" },
-];
+async function LoadWorkspace() {
+  try {
+    await requireCurrentActor();
+  } catch {
+    redirect("/login");
+  }
+
+  const products = await prisma.product.findMany({
+    where: { active: true },
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, unit: true },
+  });
+
+  return <main className={styles.main}><VanLoadForm products={products} /></main>;
+}
 
 export default function Home() {
   return (
     <AppShell activePage="Load van">
-      <main className={styles.main}>
-        <VanLoadForm products={products} />
-      </main>
+      <Suspense fallback={<main className={styles.main}><section className={styles.card}><p>Loading van load form…</p></section></main>}>
+        <LoadWorkspace />
+      </Suspense>
     </AppShell>
   );
 }
