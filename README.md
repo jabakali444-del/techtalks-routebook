@@ -28,6 +28,31 @@ npm run db:seed
 
 For later migrations, edit `prisma/schema.prisma` and run `npx prisma migrate dev --name describe_change`. Use `npm run db:deploy` to apply committed migrations in a deployment environment; configure `DATABASE_URL` there as a secret.
 
+## Automated sale tests
+
+The sale integration tests use a separate PostgreSQL database named `routebook_test`. They create a fictional customer and product and reset the test product to 100 units; they do not use or modify the development database named `routebook`.
+
+Create `routebook_test` once in PostgreSQL, then copy your local environment file and change only the database name in the URL:
+
+```powershell
+Copy-Item .env .env.test
+notepad .env.test
+```
+
+Keep `.env.test` local. It is ignored by Git. In its `DATABASE_URL`, replace `/routebook?` with `/routebook_test?` and save it. The test configuration refuses to run if the URL points to any other database.
+
+Apply the migrations and run the checks:
+
+```bash
+npm run db:test:deploy
+npm test
+npm run lint:tests
+```
+
+The tests verify the $40 sale (20 units at $2 each) leaves 80 of 100 units, an exact retry does not deduct stock again, reuse of a request ID with different data is rejected, insufficient stock is rejected, and concurrent sales cannot oversell. The partial-payment part of Khaled's $25 collected / $15 due scenario still requires the SCRUM-9 payment implementation before it can be covered end to end.
+
+`npm run test:watch` runs Vitest in watch mode. GitHub Actions runs the tests, test-file lint, migrations against a disposable PostgreSQL service, and the production build on pull requests.
+
 ## Local representative sign-in
 
 Copy the representative sign-in values from `.env.example` into your local `.env` and replace the example email and password. Generate a session secret locally with:
