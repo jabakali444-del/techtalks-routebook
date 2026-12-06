@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import styles from "../page.module.css";
 import LoadLine from "./LoadLine";
 import { saveVanLoad } from "./saveVanLoad";
@@ -10,6 +11,8 @@ export default function VanLoadForm({ products }) {
   const [nextId, setNextId] = useState(2);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
+  const [savedLoad, setSavedLoad] = useState(null);
+  const requestId = useRef(null);
   const selectedIds = rows.map((row) => row.productId).filter(Boolean);
   const isValid =
     rows.length > 0 &&
@@ -25,18 +28,24 @@ export default function VanLoadForm({ products }) {
     setRows((current) =>
       current.map((row) => (row.id === id ? { ...row, [field]: value } : row))
     );
+    requestId.current = null;
     setMessage(null);
+    setSavedLoad(null);
   }
 
   function addRow() {
     setRows((current) => [...current, { id: nextId, productId: "", quantity: "" }]);
     setNextId((current) => current + 1);
+    requestId.current = null;
     setMessage(null);
+    setSavedLoad(null);
   }
 
   function removeRow(id) {
     setRows((current) => current.filter((row) => row.id !== id));
+    requestId.current = null;
     setMessage(null);
+    setSavedLoad(null);
   }
 
   async function submit(event) {
@@ -48,10 +57,7 @@ export default function VanLoadForm({ products }) {
 
     try {
       const result = await saveVanLoad({
-        requestId:
-          typeof crypto !== "undefined" && crypto.randomUUID
-            ? crypto.randomUUID()
-            : String(Date.now()),
+        requestId: requestId.current ?? (requestId.current = crypto.randomUUID()),
         items: rows.map((row) => ({
           productId: row.productId,
           quantity: Number(row.quantity),
@@ -61,6 +67,8 @@ export default function VanLoadForm({ products }) {
       if (!result.ok) throw new Error(result.error);
 
       setMessage({ type: "success", text: "Load saved successfully." });
+      setSavedLoad(result);
+      requestId.current = null;
       setRows([{ id: nextId, productId: "", quantity: "" }]);
       setNextId((current) => current + 1);
     } catch (error) {
@@ -117,8 +125,17 @@ export default function VanLoadForm({ products }) {
           className={message.type === "success" ? styles.success : styles.error}
           role="status"
         >
-          {message.text}
+          {message.text}{message.type === "error" && message.text.includes("sign in") && <> <Link href="/login">Sign in</Link>.</>}
         </p>
+      )}
+      {savedLoad && (
+        <div className={styles.saleResult} role="status">
+          <strong>Updated van stock</strong>
+          {savedLoad.items.map((item) => {
+            const product = products.find((candidate) => candidate.id === item.productId);
+            return <span key={item.productId}>{product?.name ?? "Product"}: {item.stockRemaining} {product?.unit ?? "units"} in van</span>;
+          })}
+        </div>
       )}
     </form>
   );
