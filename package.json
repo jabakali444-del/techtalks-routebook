@@ -14,7 +14,7 @@
     "db:seed": "prisma db seed",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint:tests": "eslint src/lib/sales/record-sale.test.js vitest.config.mjs tests/server-only.js"
+    "lint:tests": "eslint src/lib/sales/record-sale.test.js src/lib/payments/record-payment.test.js vitest.config.mjs tests/server-only.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

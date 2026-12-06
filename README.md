@@ -49,7 +49,7 @@ npm test
 npm run lint:tests
 ```
 
-The tests verify the $40 sale (20 units at $2 each) leaves 80 of 100 units, an exact retry does not deduct stock again, reuse of a request ID with different data is rejected, insufficient stock is rejected, and concurrent sales cannot oversell. The partial-payment part of Khaled's $25 collected / $15 due scenario still requires the SCRUM-9 payment implementation before it can be covered end to end.
+The tests verify the $40 sale (20 units at $2 each) leaves 80 of 100 units, exact retries do not duplicate sales or payments, reuse of a request ID with different data is rejected, insufficient stock is rejected, concurrent sales cannot oversell, and concurrent payments cannot collect more than the sale total. Customer accounts show saved sales, payments, and balances; a $25 payment against $40 leaves $15 due, and recording the remaining $15 leaves $0 due.
 
 `npm run test:watch` runs Vitest in watch mode. GitHub Actions runs the tests, test-file lint, migrations against a disposable PostgreSQL service, and the production build on pull requests.
 
