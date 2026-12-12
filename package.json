@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint src tests",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -14,7 +14,7 @@
     "db:seed": "prisma db seed",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint:tests": "eslint src/lib/sales/record-sale.test.js src/lib/payments/record-payment.test.js src/lib/stock/record-van-load.test.js vitest.config.mjs tests/server-only.js"
+    "lint:tests": "eslint src/lib/sales/record-sale.test.js src/lib/sales/correct-sale-quantity.test.js src/lib/payments/record-payment.test.js src/lib/stock/record-van-load.test.js vitest.config.mjs tests/server-only.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
