@@ -28,7 +28,7 @@ npm run db:seed
 
 For later migrations, edit `prisma/schema.prisma` and run `npx prisma migrate dev --name describe_change`. Use `npm run db:deploy` to apply committed migrations in a deployment environment; configure `DATABASE_URL` there as a secret.
 
-## Automated stock, sale, and payment tests
+## Automated stock, sale, payment, and reconciliation tests
 
 The integration tests use a separate PostgreSQL database named `routebook_test`. They create fictional customers and products; they do not use or modify the development database named `routebook`.
 
@@ -49,7 +49,7 @@ npm test
 npm run lint:tests
 ```
 
-The tests verify loading 100 units, selling 20 for $40, and recording a $25 payment leaves 80 units and $15 due. They also check exact retries, conflicting request IDs, invalid quantities, insufficient stock, and concurrent sales or payments. The Van stock page and sales form read the saved quantities from PostgreSQL.
+The tests verify loading 100 units, selling 20 for $40, and recording a $25 payment leaves 80 units and $15 due. Sale-correction tests then verify that correcting the sale to 15 units leaves 85 in stock, preserves the $25 already collected, and leaves $5 due. They also check the audit record, exact retries, stale sale versions, invalid reasons or quantities, stock limits, payment limits, concurrent corrections, and rollback if the audit write fails. The Overview page reads daily loads, sales, payments, current stock, and correction history from PostgreSQL.
 
 `npm run test:watch` runs Vitest in watch mode. GitHub Actions runs the tests, test-file lint, migrations against a disposable PostgreSQL service, and the production build on pull requests.
 
