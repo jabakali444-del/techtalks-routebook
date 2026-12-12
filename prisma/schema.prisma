@@ -69,21 +69,20 @@ model Customer {
 }
 
 model Sale {
-  id             String           @id @default(uuid()) @db.Uuid
-  requestId      String           @unique @map("request_id") @db.Uuid
-  fingerprint    String           @map("request_fingerprint") @db.VarChar(128)
-  customerId     String           @map("customer_id") @db.Uuid
-  productId      String           @map("product_id") @db.Uuid
-  actorId        String           @map("actor_id") @db.VarChar(128)
+  id             String   @id @default(uuid()) @db.Uuid
+  requestId      String   @unique @map("request_id") @db.Uuid
+  fingerprint    String   @map("request_fingerprint") @db.VarChar(128)
+  customerId     String   @map("customer_id") @db.Uuid
+  productId      String   @map("product_id") @db.Uuid
+  actorId        String   @map("actor_id") @db.VarChar(128)
   quantity       Int
-  unitPriceCents Int              @map("unit_price_cents")
-  version        Int              @default(1)
-  businessDate   DateTime         @map("business_date") @db.Date
-  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
-  customer       Customer         @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  product        Product          @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  unitPriceCents Int      @map("unit_price_cents")
+  version        Int      @default(1)
+  businessDate   DateTime @map("business_date") @db.Date
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   payments       Payment[]
-  corrections    SaleCorrection[]
 
   @@index([businessDate], map: "sales_business_date_idx")
   @@index([customerId], map: "sales_customer_id_idx")
@@ -92,37 +91,17 @@ model Sale {
 }
 
 model Payment {
-  id           String   @id @default(uuid()) @db.Uuid
-  requestId    String   @unique @map("request_id") @db.Uuid
-  fingerprint  String   @map("request_fingerprint") @db.VarChar(128)
-  saleId       String   @map("sale_id") @db.Uuid
-  actorId      String   @map("actor_id") @db.VarChar(128)
-  amountCents  Int      @map("amount_cents")
-  businessDate DateTime @map("business_date") @db.Date
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  sale         Sale     @relation(fields: [saleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  id              String   @id @default(uuid()) @db.Uuid
+  requestId       String   @unique @map("request_id") @db.Uuid
+  fingerprint     String   @map("request_fingerprint") @db.VarChar(128)
+  saleId          String   @map("sale_id") @db.Uuid
+  actorId         String   @map("actor_id") @db.VarChar(128)
+  amountCents     Int      @map("amount_cents")
+  businessDate    DateTime @map("business_date") @db.Date
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  sale            Sale     @relation(fields: [saleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([saleId], map: "payments_sale_id_idx")
   @@index([businessDate], map: "payments_business_date_idx")
   @@map("payments")
-}
-
-model SaleCorrection {
-  id            String   @id @default(uuid()) @db.Uuid
-  requestId     String   @unique @map("request_id") @db.Uuid
-  fingerprint   String   @map("request_fingerprint") @db.VarChar(128)
-  saleId        String   @map("sale_id") @db.Uuid
-  actorId       String   @map("actor_id") @db.VarChar(128)
-  reason        String   @db.VarChar(500)
-  oldQuantity   Int      @map("old_quantity")
-  newQuantity   Int      @map("new_quantity")
-  oldTotalCents Int      @map("old_total_cents")
-  newTotalCents Int      @map("new_total_cents")
-  beforeVersion Int      @map("before_version")
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  sale          Sale     @relation(fields: [saleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-
-  @@unique([saleId, beforeVersion], map: "sale_corrections_sale_id_before_version_key")
-  @@index([saleId, createdAt], map: "sale_corrections_sale_id_created_at_idx")
-  @@map("sale_corrections")
 }
