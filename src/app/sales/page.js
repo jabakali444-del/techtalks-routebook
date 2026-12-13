@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import styles from "../page.module.css";
 import AppShell from "../components/AppShell";
@@ -7,6 +8,7 @@ import { requireCurrentActor } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 async function SalesWorkspace() {
+  await connection();
   try {
     await requireCurrentActor();
   } catch {

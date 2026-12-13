@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import AppShell from "../components/AppShell";
 import ReconciliationView from "./ReconciliationView";
@@ -6,6 +7,7 @@ import { requireCurrentActor } from "@/lib/auth/session";
 import { getBeirutBusinessDateString, getDailyReconciliation } from "@/lib/reconciliation/daily-reconciliation";
 
 async function OverviewWorkspace({ searchParams }) {
+  await connection();
   let actor;
   try {
     actor = await requireCurrentActor();
