@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import styles from "../page.module.css";
 import AppShell from "../components/AppShell";
 import { requireCurrentActor } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 async function VanStockWorkspace() {
+  await connection();
   try {
     await requireCurrentActor();
   } catch {

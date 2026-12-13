@@ -94,4 +94,4 @@ You can start editing the page by modifying `src/app/page.js`. The page auto-upd
 
 ## Deployment
 
-The project can be deployed using the [Vercel Platform](https://vercel.com/).
+The project can be deployed using the [Vercel Platform](https://vercel.com/). Connect the Prisma Postgres integration to the Vercel project for the Production environment. The integration should provide `STORAGE_DATABASE_URL` (direct connection) and `STORAGE_DATABASE_URL_POOLED` (runtime connection). Production builds apply committed Prisma migrations using the direct URL, seed the fictional demo records idempotently, generate Prisma Client, and then build Next.js. The app uses the pooled URL at runtime when `DATABASE_URL` is not set.
